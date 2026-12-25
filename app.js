@@ -937,7 +937,7 @@ if(!D.p)return top+hl
 +'<div class="c" style="opacity:.5"><h2 style="margin-top:0">تمرين اليوم</h2><p class="m">هيتحدد بعد الإعداد على حسب هدفك وأيامك.</p></div>'
 +'<div class="c" style="opacity:.5"><h2 style="margin-top:0">تقدم الأسبوع</h2><p class="m">0 من 0 جلسة — بيبدأ يتحسب من أول جلسة.</p></div>'
 +'<div class="c" style="opacity:.5"><h2 style="margin-top:0">سجل الحالة</h2><p class="m">بتسجّل نومك وإجهادك بعد كل جلسة، والتطبيق يظبط الجلسة الجاية عليه.</p></div>';
-if(blocked())return top+'<h1>الجلسات</h1><div class="warn">بياناتك بتقول إن الأفضل تستشير دكتور قبل ما تبدأ أي تمرين. التطبيق بيقلل المخاطر بس مش بيشخّص ومش بديل عن الدكتور. تقدر تعدّل بياناتك من "بياناتي".</div>';
+if(blocked())return top+'<h1>الجلسات</h1><div class="warn">بياناتك بتقول إن الأفضل تستشير دكتور قبل ما تبدأ أي تمرين. التطبيق بيقلل المخاطر بس مش بيشخّص ومش بديل عن الدكتور. راجع بياناتك، ولو الدكتور قال إن التمرين آمن ارجع علّم الأسئلة من جديد.</div><button class="p big" data-a="nv" data-x="u" style="width:100%;margin-top:10px">عدّل بياناتي</button>';
 var wd=wkData(),pn=D.days.length||1,dn=wd.filter(function(x){return x.done}).length,pct=Math.min(100,Math.round(dn/pn*100)),done=D.log[dk()],pd=D.days.indexOf(new Date().getDay())>=0,run=ses&&ses.ph!=="d",
 b=build(),tr=tdR(b),n=b.steps.filter(function(x){return x.k==="e"}).length;
 var o=top+'<div class="top">'+hl+'</div>';
@@ -1373,17 +1373,17 @@ function ck(id,txt,on){return'<label class="ck"><input type="checkbox" id="'+id+
 function op(v,t){return'<option value="'+v+'"'+(p.act===v?" selected":"")+'>'+t+'</option>'}
 var lgn=Object.keys(D.log||{}).length,lvl=lgn<10?"مبتدئ":lgn<40?"متوسط":"متقدم",
 gt=(D.goals||[]).map(function(g){return GL[g]?GL[g].n:g}).join(" + ")||"مش محدد",
-o='<h1>بياناتي</h1><p class="m">بياناتك وإعدادات التطبيق في مكان واحد.</p>';
+o='<h1>بياناتي</h1><p class="m">بياناتك وإعدادات التطبيق في مكان واحد.</p>'+(meSaved?'<div class="warn" style="border-color:var(--ok);background:var(--soft)">✓ اتحفظت بياناتك.</div>':'');meSaved=0;
 o+='<div class="c"><h2 style="margin-top:0">بياناتك</h2><label>الاسم</label><input id="nm" maxlength="30" autocomplete="name" placeholder="اسمك" value="'+esc(D.nm||"")+'">'
-+'<div class="g g2"><div><label>النوع</label><select id="sex"><option value="m"'+(p.sex==="m"?" selected":"")+'>ذكر</option><option value="f"'+(p.sex==="f"?" selected":"")+'>أنثى</option></select></div><div><label>السن</label><input id="age" type="number" inputmode="numeric" value="'+p.age+'"></div></div>'
-+'<div class="g g2"><div><label>الطول (سم)</label><input id="h" type="number" inputmode="numeric" value="'+p.h+'"></div><div><label>الوزن ('+uWs()+')</label><input id="w" type="number" inputmode="decimal" value="'+(p.w?uW(p.w):"")+'"></div></div>'
++'<div class="g g2"><div><label>النوع</label><select id="sex"><option value="m"'+(p.sex==="m"?" selected":"")+'>ذكر</option><option value="f"'+(p.sex==="f"?" selected":"")+'>أنثى</option></select></div><div><label>السن</label><input id="age" type="number" inputmode="numeric" aria-describedby="e_age" value="'+p.age+'"><p class="err" id="e_age" hidden></p></div></div>'
++'<div class="g g2"><div><label>الطول (سم)</label><input id="h" type="number" inputmode="numeric" aria-describedby="e_h" value="'+p.h+'"><p class="err" id="e_h" hidden></p></div><div><label>الوزن ('+uWs()+')</label><input id="w" type="number" inputmode="decimal" aria-describedby="e_w" value="'+(p.w?uW(p.w):"")+'"><p class="err" id="e_w" hidden></p></div></div>'
 +'<label>نشاطك اليومي</label><select id="act">'+op("1.2","قليل (قاعد أغلب اليوم)")+op("1.375","متوسط")+op("1.55","نشيط")+'</select>'
 +'<p class="m" style="margin-top:10px">الهدف: <b>'+gt+'</b> · المستوى: <b>'+lvl+'</b> · جلسات مسجلة: <b>'+lgn+'</b></p>'
 +'<p class="m">الهدف بيتفتح ويقفل من أول إعداد، والمستوى بيتحسب من عدد الجلسات اللي سجلتها.</p></div>';
 o+='<div class="c"><h2>أيام التمرين في الأسبوع</h2><p class="m">الأيام اللي مش متعلّمة هتبقى أيام راحة في التقويم.</p><div class="g g2">'+DAYS.map(function(d){return ck("d"+d[0],d[1],D.days.indexOf(d[0])>=0)}).join("")+'</div><p class="m">3 أيام أو أقل = جسم كامل في كل جلسة (كل عضلة 2-3 مرات في الأسبوع، الأنسب للمبتدئ). 4 أيام أو أكتر = تقسيم علوي/سفلي، وكل عضلة بتتضرب تقريبًا مرة في الأسبوع.</p></div>';
 o+='<div class="c"><h2>أسئلة أمان</h2>'+ck("r_heart","عندي ألم أو ضغط في الصدر، أو مرض قلب، أو ضغط/سكر مش منضبط",(p.risk||[]).indexOf("heart")>=0)+ck("r_preg","حامل أو برضّع",(p.risk||[]).indexOf("preg")>=0)+ck("r_recent","عندي إصابة أو عملية حديثة",(p.risk||[]).indexOf("recent")>=0)+ck("r_kid","عندي مرض في الكلى أو سكر أو ضغط/كوليسترول مرتفع أو باخد علاج لده",(p.risk||[]).indexOf("kid")>=0)+ck("r_ed","عندي أو كان عندي اضطراب في الأكل",(p.risk||[]).indexOf("ed")>=0)+'</div>';
 o+='<div class="c"><h2>أماكن فيها إصابة أو ألم قديم</h2>'+ck("i_knee","الركبة",(p.inj||[]).indexOf("knee")>=0)+ck("i_back","الضهر",(p.inj||[]).indexOf("back")>=0)+ck("i_shoulder","الكتف",(p.inj||[]).indexOf("shoulder")>=0)+ck("i_wrist","الرسغ",(p.inj||[]).indexOf("wrist")>=0)+ck("i_elbow","الكوع",(p.inj||[]).indexOf("elbow")>=0)+ck("i_neck","الرقبة",(p.inj||[]).indexOf("neck")>=0)+ck("i_hip","الحوض أو الورك",(p.inj||[]).indexOf("hip")>=0)+ck("i_ankle","الكاحل",(p.inj||[]).indexOf("ankle")>=0)+'</div>';
-o+='<button class="p big" data-a="saveMe" style="width:100%">حفظ بياناتي</button><p class="m">التطبيق إرشادي ومش بديل عن الدكتور.</p>';
+o+='<p class="m" id="meerr" role="status" aria-live="polite"></p><button class="p big" data-a="saveMe" style="width:100%">حفظ بياناتي</button><p class="m">التطبيق إرشادي ومش بديل عن الدكتور.</p>';
 o+='<h2 style="margin:20px 2px 8px">الإعدادات</h2>';
 o+='<div class="c"><h2 style="margin-top:0">المظهر</h2><div class="g g3"><button data-a="th" data-x="a" class="'+((D.th||"a")==="a"?"on":"")+'">تلقائي</button><button data-a="th" data-x="d" class="'+((D.th||"a")==="d"?"on":"")+'">داكن</button><button data-a="th" data-x="l" class="'+((D.th||"a")==="l"?"on":"")+'">فاتح</button></div></div>';
 o+='<div class="c"><h2>اللغة / Language</h2><div class="g g2"><button data-a="lgs" data-x="ar" class="'+(LANG==="ar"?"on":"")+'">العربية</button><button data-a="lgs" data-x="en" class="'+(LANG==="en"?"on":"")+'">English</button></div></div>';
@@ -1393,6 +1393,7 @@ o+=bkCard();
 o+='<div class="c"><h2 style="color:var(--w)">مسح البيانات</h2><p class="m">بيمسح كل حاجة على الجهاز: بياناتك وسجل التمارين والروتينات والأوزان وصور التقدم. مفيش رجوع بعد المسح.</p><button class="big" data-a="wipe" style="width:100%'+(wipeArm?';background:var(--w);color:#fff;border-color:var(--w)':'')+'">'+(wipeArm?"أكّد المسح — كل حاجة هتضيع":"امسح كل البيانات")+'</button></div>';
 return o}
 
+var meSaved=0;
 var FDB={
 chk:{n:"صدور فراخ",k:165,p:31,c:0,f:3.6,u:[150,"صدر متوسط","صدرين","صدور"],m:"مشوي في الفرن أو على الشواية من غير جلد ولا تحمير"},
 fish:{n:"سمك (بلطي/دنيس)",k:130,p:26,c:0,f:3,u:[150,"سمكة صغيرة","سمكتين","سمكات"],m:"مشوي أو بالفرن بالليمون من غير قلي"},
@@ -1752,16 +1753,22 @@ save();
 if(alt){st.id=alt;st.fl=0;ses.kg=sugKg(alt);st.reps=((D.prog[alt+(st.hv?"H":"")]||{}).r)||(st.hv?6:10);ses.s=1;ses.ph="w";ses.msg="بدّلنا التمرين ببديل أبعد عن مكان الألم."+w}
 else{ses.msg="مفيش بديل مناسب لمكان الألم، هنتخطى التمرين."+w;ses.i++;enter()}
 draw()},
+nv:function(x){view=x;draw()},
 saveMe:function(){
 var g=function(i){return $(i)},age=+g("age").value,h=+g("h").value,w=uKg(+g("w").value),nmI=g("nm"),unI=g("un");
 if(nmI)D.nm=String(nmI.value||"").trim().slice(0,30);
 if(unI&&unI.value)D.u=unI.value;
-if(!(age>0&&h>100&&w>25)){["age","h","w"].forEach(function(i){g(i).style.borderColor="var(--w)"});return}
+var errs=[];if(!(age>0))errs.push(["age","اكتب سنك (لازم أكبر من ٠)"]);if(!(h>100))errs.push(["h","الطول لازم أكبر من ١٠٠ سم"]);if(!(w>25))errs.push(["w","الوزن لازم أكبر من ٢٥ كجم"]);
+if(errs.length){["age","h","w"].forEach(function(i){var e=g(i),m=g("e_"+i);if(e){e.style.borderColor="";e.removeAttribute("aria-invalid")}if(m){m.textContent="";m.hidden=true}});
+errs.forEach(function(q){var e=g(q[0]),m=g("e_"+q[0]);if(e){e.style.borderColor="var(--w)";e.setAttribute("aria-invalid","true")}if(m){m.textContent=q[1];m.hidden=false}});
+var lv=g("meerr");if(lv)lv.textContent="محتاج تصحّح: "+errs.map(function(q){return q[1]}).join(" — ");
+var f0=g(errs[0][0]);if(f0)f0.focus();return}
 var risk=[],inj=[],days=[];[["heart","r_heart"],["preg","r_preg"],["recent","r_recent"],["kid","r_kid"],["ed","r_ed"]].forEach(function(r){if(g(r[1]).checked)risk.push(r[0])});
 ["knee","back","shoulder","wrist","elbow","neck","hip","ankle"].forEach(function(x){if(g("i_"+x).checked)inj.push(x)});
 DAYS.forEach(function(d){if(g("d"+d[0]).checked)days.push(d[0])});
 D.days=days.length?days:[6,1,3];if(risk.indexOf("ed")>=0)D.goals=D.goals.filter(function(x){return x!=="loss"});if(!D.goals.length)D.goals=["strength"];if(D.ph&&D.ph.g==="loss")D.ph=null;
-D.p={sex:g("sex").value,age:age,h:h,w:w,act:g("act").value,risk:risk,inj:inj};save();view="h";draw()}
+D.p={sex:g("sex").value,age:age,h:h,w:w,act:g("act").value,risk:risk,inj:inj};save();
+if(view==="u"){meSaved=1;draw()}else{view="h";draw()}}
 };
 setInterval(function(){if(!ses||view!=="s")return;
 var el=$("el");if(el)el.textContent=mmss((Date.now()-ses.t0)/1000);
