@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>FITZONE: جلسات تدريب</title>
 <link rel="preload" href="fonts/alexandria-arabic.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/alexandria-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="apple-touch-icon" href="apple-touch-icon.png">
-<style>:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+<style>
+html,body{overflow-x:clip}:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
 --bg:#f3f7fd;--bgw:#fff3e8;--bgr:#e7f0ff;--s:#fff;--t:#0f1d33;--m:#5d6b82;--l:#d9e3f2;--a:#1d63d8;--o:#d9480f;--at:#fff;--w:#d92d20;--soft:#e8f0fd;--osoft:#fff0e4}
 /* ===== نموذج التصميم — قيم ثابتة في مكان واحد ===== */
 :root{
@@ -32,7 +33,7 @@ html{scroll-padding-top:env(safe-area-inset-top,0px)}
 .tm,.pct,.reps,.arbig b,.arcd b,.arcode b,.nk b,.nke b{font-weight:900}
 body{margin:0;background:var(--bg);color:var(--t);font-family:Alexandria,"Segoe UI",Tahoma,Arial,sans-serif;font-size:16px;font-weight:500;line-height:1.75;transition:background .6s;-webkit-font-smoothing:antialiased}
 body[data-ph=w]{background:var(--bgw)}body[data-ph=r]{background:var(--bgr)}
-#app{max-width:560px;margin:auto;padding:calc(66px + env(safe-area-inset-top,0px)) 14px 96px}
+#app{max-width:560px;margin:auto;padding:calc(66px + env(safe-area-inset-top,0px)) 14px calc(108px + env(safe-area-inset-bottom,0px))}
 #tb{position:fixed;top:0;left:0;right:0;z-index:6;background:var(--bg);border-bottom:1px solid var(--l);padding:calc(6px + env(safe-area-inset-top,0px)) 12px 6px;transition:background .6s}
 .tbi{max-width:560px;margin:auto;display:flex;align-items:center;gap:6px}
 .tbi button{width:auto;position:relative;padding:6px 10px;font-size:1rem;min-width:38px;margin:0}
