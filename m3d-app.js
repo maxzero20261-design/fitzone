@@ -25662,13 +25662,17 @@ async function mount(o) {
   let cards = {}, selId = null;
   const loader = new GLTFLoader();
   loader.setMeshoptDecoder(MeshoptDecoder);
-  const PARTN = 5, parts = [];
-  for (let i = 1; i <= PARTN; i++) {
-    const r = await fetch("./muscular-lite.glb." + i);
-    if (!r.ok) throw new Error("part " + i + ": " + r.status);
-    parts.push(new Uint8Array(await r.arrayBuffer()));
-    onProgress(Math.round(90 * i / PARTN));
-  }
+  const PARTN = 5, parts = new Array(PARTN);
+  let pdon = 0;
+  await Promise.all(Array.from({ length: PARTN }, function(_, k) {
+    return fetch("./muscular-lite.glb." + (k + 1)).then(function(r) {
+      if (!r.ok) throw new Error("part " + (k + 1) + ": " + r.status);
+      return r.arrayBuffer();
+    }).then(function(b) {
+      parts[k] = new Uint8Array(b);
+      onProgress(Math.round(90 * ++pdon / PARTN));
+    });
+  }));
   const tot = parts.reduce(function(a, p) {
     return a + p.byteLength;
   }, 0), gbuf = new Uint8Array(tot);
