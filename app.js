@@ -1293,10 +1293,11 @@ function inL(k,mk,sk){var p=pr(k),m=LT.filter(function(t){return t.k===mk})[0];
 if(mk==="s"){var tg=tagsOf(k).map(function(t){return t[0]});return sk==="all"?tg.length>0:tg.indexOf(sk)>=0}
 var un=[];m.s.forEach(function(x){if(x[2])un=un.concat(x[2])});
 if(sk==="all")return un.indexOf(p)>=0;var sb=m.s.filter(function(x){return x[0]===sk})[0];return!!sb&&sb[2].indexOf(p)>=0}
+var LQN=0;
 function libList(){var o="",n=0,q=nrm(lq.trim());Object.keys(X).forEach(function(k){var e=X[k];
 if(q){if(nrm(e.n+" "+e.m+" "+(DICT[e.n]||"")+" "+(DICT[e.m]||"")+" "+pat(k)+" "+tagsOf(k).map(function(t){return t[1]}).join(" ")).indexOf(q)<0)return}else if(!inL(k,lt,lsb))return;n++;
 o+='<div class="c xc" role="button" tabindex="0" data-a="xo" data-x="'+k+'" aria-label="'+e.n+'">'+fig(e.p,k)+'<b>'+e.n+'</b><div class="tgs">'+tagHtml(k)+'</div><span class="chip">'+e.m+'</span><span class="chip">'+e.w+'</span><span class="chip bl">'+pat(k)+'</span>'+(tierOf(k)?'<span class="chip bl">مستوى '+tierOf(k)+'</span>':'<span class="chip">مش في الجلسات التلقائية</span>')+(e.rv?'<span class="chip or">إرشادي — يحتاج مراجعة مختص</span>':'')+(e.t.length?'<span class="chip or">حذر: '+e.t.map(function(x){return AR[x]}).join("، ")+'</span>':'')+'<p class="m" style="margin:6px 0 0">'+e.c+'</p><span class="m" style="color:var(--a)">اضغط لعرض العضلات المستهدفة ◀</span></div>'});
-return n?o:'<div class="c m">مفيش تمرين بالاسم ده. جرّب كلمة تانية أو غيّر التبويب.</div>'}
+LQN=n;return n?o:'<div class="c m">مفيش تمرين بالاسم ده. جرّب كلمة تانية أو غيّر التبويب.</div>'}
 function vPrograms(){
 var b=null;try{b=build()}catch(e){}
 var o='<h1>البرامج</h1><p class="m">برنامجك الحالي، والبرامج الجاهزة، وروتيناتك.</p>';
@@ -1349,12 +1350,12 @@ if(inst&&root.isConnected)window.__m3d=inst;else if(inst)inst.destroy();
 }).catch(function(e){
 if(load)load.innerHTML='<div style="padding:24px;text-align:center"><b>المجسم مش متاح دلوقتي</b><p class="m">اتأكد من النت وجرّب تاني.</p></div>'})}
 function vLib(){
-var m=LT.filter(function(t){return t.k===lt})[0],ks=Object.keys(X);
+var qq=nrm(lq.trim()),m=LT.filter(function(t){return t.k===lt})[0],ks=Object.keys(X);
 var o='<h1>التمارين</h1>'+m3dEntry()+'<input id="ls" class="srch" type="search" placeholder="🔍 ابحث عن تمرين أو عضلة" value="'+esc(lq)+'" aria-label="بحث في التمارين">';
-o+='<div class="lt" role="tablist">'+LT.map(function(t){return'<button role="tab" aria-selected="'+(lt===t.k)+'" data-a="lt" data-x="'+t.k+'" class="'+(lt===t.k?"on":"")+'">'+t.n+'</button>'}).join("")+'</div>';
-o+='<div class="sub">'+m.s.map(function(x){var c=0;ks.forEach(function(k){if(inL(k,lt,x[0]))c++});return'<button data-a="lsb" data-x="'+x[0]+'" class="'+(lsb===x[0]?"on":"")+'">'+x[1]+' ('+c+')</button>'}).join("")+'</div>';
-o+='<p class="m">'+(lq.trim()?"نتائج البحث في كل التبويبات. ":"")+'اضغط على أي تمرين علشان تشوف العضلات الأساسية والمساعدة. التاجز تصنيف إرشادي لنوع الحِمل ومش علاج، ولو عندك ألم أو إصابة استشر دكتور أو أخصائي علاج طبيعي. التمارين المعلّمة "إرشادي" محتاجة مراجعة مدرب.</p>';
-return o+'<div id="ll">'+libList()+'</div>'}
+o+='<div class="lt'+(qq?" off":"")+'" role="tablist">'+LT.map(function(t){return'<button role="tab" aria-selected="'+(!qq&&lt===t.k)+'" data-a="lt" data-x="'+t.k+'" class="'+(!qq&&lt===t.k?"on":"")+'">'+t.n+'</button>'}).join("")+'</div>';
+o+='<div class="sub'+(qq?" off":"")+'">'+m.s.map(function(x){var c=0;ks.forEach(function(k){if(inL(k,lt,x[0]))c++});return'<button data-a="lsb" data-x="'+x[0]+'" class="'+(!qq&&lsb===x[0]?"on":"")+'">'+x[1]+' ('+c+')</button>'}).join("")+'</div>';
+o+='<p class="m">'+(qq?"البحث بيدور في كل التبويبات وبيلغي الفلتر. ":"")+'اضغط على أي تمرين علشان تشوف العضلات الأساسية والمساعدة. التاجز تصنيف إرشادي لنوع الحِمل ومش علاج، ولو عندك ألم أو إصابة استشر دكتور أو أخصائي علاج طبيعي. التمارين المعلّمة "إرشادي" محتاجة مراجعة مدرب.</p>';
+var LL=libList();if(qq)o+='<div class="lqinfo" role="status">كل النتائج ('+LQN+')</div>';return o+'<div id="ll">'+LL+'</div>'}
 function vOnb(){
 function ck(id,txt,on){return'<label class="ck"><input type="checkbox" id="'+id+'"'+(on?" checked":"")+'><span>'+txt+'</span></label>'}
 function op(v,t){return'<option value="'+v+'"'+(p.act===v?" selected":"")+'>'+t+'</option>'}
@@ -1674,8 +1675,8 @@ nd:function(){nDet=!nDet;draw()},
 lg:function(){LANG=LANG==="en"?"ar":"en";D.lang=LANG;save();if(LANG==="en"&&!window.EN_DICT){loadEn(function(){draw();if(md)dm(true)});return}draw();if(md)dm(true)},
 cx:function(){if(ses.cxw&&Date.now()-ses.cxw<4000){wake(false);muStop();ses=null;dayOv=null;sesSave();view="h";draw();return}ses.cxw=Date.now();draw();setTimeout(function(){if(ses&&ses.cxw&&Date.now()-ses.cxw>=3900){ses.cxw=0;if(view==="s")draw()}},4000)},
 lf:function(v){lf=v;draw()},
-lt:function(v){lt=v;lsb="all";draw()},
-lsb:function(v){lsb=v;draw()},
+lt:function(v){lt=v;lsb="all";lq="";draw()},
+lsb:function(v){lsb=v;lq="";draw()},
 lb:function(){lbd=!lbd;draw()},
 bv:function(v){bs=v;draw()},
 ms:function(r){msel=msel===r?null:r;xsel=null;if(msel){var pt=PTS[bs];if(pt.l.indexOf(msel)<0&&pt.x.indexOf(msel)<0)bs=Object.keys(PTS).filter(function(k){return PTS[k].l.indexOf(msel)>=0})[0]||bs}draw();var g=document.querySelector('.bd [data-x="'+r+'"]');if(g)g.focus()},
