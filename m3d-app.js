@@ -25662,8 +25662,23 @@ async function mount(o) {
   let cards = {}, selId = null;
   const loader = new GLTFLoader();
   loader.setMeshoptDecoder(MeshoptDecoder);
-  const mus = await loader.loadAsync("./muscular-lite.glb", function(e) {
-    if (e.total) onProgress(Math.round(90 * e.loaded / e.total));
+  const PARTN = 5, parts = [];
+  for (let i = 1; i <= PARTN; i++) {
+    const r = await fetch("./muscular-lite.glb." + i);
+    if (!r.ok) throw new Error("part " + i + ": " + r.status);
+    parts.push(new Uint8Array(await r.arrayBuffer()));
+    onProgress(Math.round(90 * i / PARTN));
+  }
+  const tot = parts.reduce(function(a, p) {
+    return a + p.byteLength;
+  }, 0), gbuf = new Uint8Array(tot);
+  let goff = 0;
+  for (const p of parts) {
+    gbuf.set(p, goff);
+    goff += p.byteLength;
+  }
+  const mus = await new Promise(function(res, rej) {
+    loader.parse(gbuf.buffer, "./", res, rej);
   });
   if (dead || !root.isConnected) return null;
   cards = cards_default;
@@ -25771,7 +25786,7 @@ async function mount(o) {
   }
   const buckets = build(mus.scene);
   Object.keys(buckets).forEach(function(key) {
-    const parts = key.split("|"), lay = parts[0], id = parts[1];
+    const parts2 = key.split("|"), lay = parts2[0], id = parts2[1];
     const merged = mergeGeometries(buckets[key], false);
     if (!merged) return;
     merged.computeBoundingSphere();
