@@ -1375,7 +1375,7 @@ var lgn=Object.keys(D.log||{}).length,lvl=lgn<10?"مبتدئ":lgn<40?"متوسط
 gt=(D.goals||[]).map(function(g){return GL[g]?GL[g].n:g}).join(" + ")||"مش محدد",
 o='<h1>بياناتي</h1><p class="m">بياناتك وإعدادات التطبيق في مكان واحد.</p>'+(meSaved?'<div class="warn" style="border-color:var(--ok);background:var(--soft)">✓ اتحفظت بياناتك.</div>':'');meSaved=0;
 o+='<div class="c"><h2 style="margin-top:0">بياناتك</h2><label>الاسم</label><input id="nm" maxlength="30" autocomplete="name" placeholder="اسمك" value="'+esc(D.nm||"")+'">'
-+'<div class="g g2"><div><label>النوع</label><select id="sex"><option value="m"'+(p.sex==="m"?" selected":"")+'>ذكر</option><option value="f"'+(p.sex==="f"?" selected":"")+'>أنثى</option></select></div><div><label>السن</label><input id="age" type="number" inputmode="numeric" aria-describedby="e_age" value="'+p.age+'"><p class="err" id="e_age" hidden></p></div></div>'
++'<div class="g g2"><div><label>النوع</label><select id="sex"><option value="m"'+(p.sex==="m"?" selected":"")+'>ذكر</option><option value="f"'+(p.sex==="f"?" selected":"")+'>أنثى</option></select></div><div><label>السن</label><input id="age" type="number" inputmode="numeric" min="13" max="90" aria-describedby="e_age" value="'+p.age+'"><p class="err" id="e_age" hidden></p></div></div>'
 +'<div class="g g2"><div><label>الطول (سم)</label><input id="h" type="number" inputmode="numeric" aria-describedby="e_h" value="'+p.h+'"><p class="err" id="e_h" hidden></p></div><div><label>الوزن ('+uWs()+')</label><input id="w" type="number" inputmode="decimal" aria-describedby="e_w" value="'+(p.w?uW(p.w):"")+'"><p class="err" id="e_w" hidden></p></div></div>'
 +'<label>نشاطك اليومي</label><select id="act">'+op("1.2","قليل (قاعد أغلب اليوم)")+op("1.375","متوسط")+op("1.55","نشيط")+'</select>'
 +'<p class="m" style="margin-top:10px">الهدف: <b>'+gt+'</b> · المستوى: <b>'+lvl+'</b> · جلسات مسجلة: <b>'+lgn+'</b></p>'
@@ -1758,7 +1758,7 @@ saveMe:function(){
 var g=function(i){return $(i)},age=+g("age").value,h=+g("h").value,w=uKg(+g("w").value),nmI=g("nm"),unI=g("un");
 if(nmI)D.nm=String(nmI.value||"").trim().slice(0,30);
 if(unI&&unI.value)D.u=unI.value;
-var errs=[];if(!(age>0))errs.push(["age","اكتب سنك (لازم أكبر من ٠)"]);if(!(h>100))errs.push(["h","الطول لازم أكبر من ١٠٠ سم"]);if(!(w>25))errs.push(["w","الوزن لازم أكبر من ٢٥ كجم"]);
+var errs=[];if(!(age>=13))errs.push(["age","السن لازم ١٣ سنة أو أكتر"]);if(!(h>100))errs.push(["h","الطول لازم أكبر من ١٠٠ سم"]);if(!(w>25))errs.push(["w","الوزن لازم أكبر من ٢٥ كجم"]);
 if(errs.length){["age","h","w"].forEach(function(i){var e=g(i),m=g("e_"+i);if(e){e.style.borderColor="";e.removeAttribute("aria-invalid")}if(m){m.textContent="";m.hidden=true}});
 errs.forEach(function(q){var e=g(q[0]),m=g("e_"+q[0]);if(e){e.style.borderColor="var(--w)";e.setAttribute("aria-invalid","true")}if(m){m.textContent=q[1];m.hidden=false}});
 var lv=g("meerr");if(lv)lv.textContent="محتاج تصحّح: "+errs.map(function(q){return q[1]}).join(" — ");
